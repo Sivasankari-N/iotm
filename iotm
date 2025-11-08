@@ -88,6 +88,26 @@ Serial.print(&quot;Received: &quot;);
 Serial.println(data);
 }
 }
+
+unsigned long lastSendTime=0;
+void setup(){
+Serial.begin(9600);
+Serial.println("Uart Communication");
+}
+if(Serial.available()){
+String data=Serial.readStringUnit('\n);
+Serial.println("Recieved");
+Serial.println(data);
+}
+if(millis()-lastSendTime>=1000){
+Serial.println("Hello");
+lastSendTime=millis();
+}
+}
+
+
+
+
 .....................................................
 EXP 5: HTTP ESP32
 
